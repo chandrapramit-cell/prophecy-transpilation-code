@@ -1,0 +1,145 @@
+{
+  "id" : "P075002_PowerBI_Ficha_de_gestion_universidades_ajustes__Summarize_266",
+  "metainfo" : {
+    "label" : "P075002_PowerBI_Ficha_de_gestion_universidades_ajustes__Summarize_266",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "materialized" : "ephemeral",
+        "database" : "\"main\"",
+        "schema" : "\"default\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "Summarize_266_csWLqJn1A3s63xnJPnI5K" : {
+      "id" : "Summarize_266_csWLqJn1A3s63xnJPnI5K",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "Summarize_266"
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM Summarize_266\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "input_port_8",
+          "slug" : "input_port_8"
+        } ],
+        "outputs" : [ {
+          "id" : "output_port_8",
+          "slug" : "output_port_8"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "266" : {
+      "id" : "266",
+      "component" : "Aggregate",
+      "metadata" : {
+        "label" : "Summarize_266",
+        "x" : 5330,
+        "y" : 2019,
+        "phase" : 0
+      },
+      "properties" : {
+        "aggregate" : [ {
+          "expression" : {
+            "expression" : "SUM(CAST(SUM_RES_ML_REAL AS DECIMAL(19, 9)))"
+          },
+          "alias" : "Sum_SUM_RES_ML_REAL",
+          "_row_id" : "uWfUkYbh3r5iz30X7JFuV"
+        }, {
+          "expression" : {
+            "expression" : "FEC_DATA"
+          },
+          "alias" : "FEC_DATA",
+          "_row_id" : "3JVYeXwr7HpbdfIlvHjYy"
+        } ],
+        "allowSelection" : true,
+        "condition" : {
+          "expression" : ""
+        },
+        "activeTab" : "aggregate",
+        "columnsSelector" : [ ],
+        "groupBy" : [ {
+          "expression" : {
+            "expression" : "FEC_DATA"
+          },
+          "_row_id" : "HVoR7LDXIYMDBu1x56hmv"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "266_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "csWLqJn1A3s63xnJPnI5K",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Ajuste3ComisionesTarjetas"
+    },
+    "DynamicInput_147_147_Output" : {
+      "id" : "DynamicInput_147_147_Output",
+      "component" : "SQLStatement",
+      "metadata" : {
+        "label" : "DynamicInput_147"
+      },
+      "properties" : {
+        "fileTabs" : [ {
+          "path" : "output_port_7",
+          "id" : "output_port_7",
+          "language" : "sql",
+          "content" : "\nSELECT *\n\nFROM {{ prophecy_tmp_source('P075002_PowerBI_Ficha_de_gestion_universidades_ajustes', 'DynamicInput_147') }}\n\n"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "input_port_7",
+          "slug" : "input_port_7"
+        } ],
+        "outputs" : [ {
+          "id" : "output_port_7",
+          "slug" : "output_port_7"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    }
+  },
+  "connections" : [ {
+    "id" : "conn_266_csWLqJn1A3s63xnJPnI5K_Summarize_266_csWLqJn1A3s63xnJPnI5K",
+    "source" : "266",
+    "sourcePort" : "csWLqJn1A3s63xnJPnI5K",
+    "target" : "Summarize_266_csWLqJn1A3s63xnJPnI5K",
+    "targetPort" : "input_port_8",
+    "isWireless" : false
+  }, {
+    "id" : "edge_1209",
+    "source" : "DynamicInput_147_147_Output",
+    "sourcePort" : "output_port_7",
+    "target" : "266",
+    "targetPort" : "266_Input",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}

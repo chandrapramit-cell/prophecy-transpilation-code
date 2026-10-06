@@ -1,0 +1,154 @@
+{
+  "id" : "P075002_PowerBI_Ficha_de_gestion_universidades_ajustes__AlteryxSelect_413",
+  "metainfo" : {
+    "label" : "P075002_PowerBI_Ficha_de_gestion_universidades_ajustes__AlteryxSelect_413",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "materialized" : "ephemeral",
+        "database" : "\"main\"",
+        "schema" : "\"default\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "AlteryxSelect_413_413_Output" : {
+      "id" : "AlteryxSelect_413_413_Output",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "AlteryxSelect_413"
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM AlteryxSelect_413\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "input_port_4",
+          "slug" : "input_port_4"
+        } ],
+        "outputs" : [ {
+          "id" : "output_port_4",
+          "slug" : "output_port_4"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "413" : {
+      "id" : "413",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "AlteryxSelect_413",
+        "x" : 1452,
+        "y" : 10299,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "Alias_7",
+            "_row_id" : null
+          },
+          "alias" : "saldo_resultado_transferencia_espana",
+          "description" : null,
+          "_row_id" : "49RfehtocjNOCbXjvMS_u"
+        }, {
+          "expression" : {
+            "expression" : "Alias_8",
+            "_row_id" : null
+          },
+          "alias" : "saldo_resultado_contable_espana",
+          "description" : null,
+          "_row_id" : "2csUayj0MyVdZd1tUXfql"
+        }, {
+          "expression" : {
+            "expression" : "Alias_9",
+            "_row_id" : null
+          },
+          "alias" : "saldo_final_local",
+          "description" : null,
+          "_row_id" : "nCsFlVHmI2eRmn0xXMgiv"
+        }, {
+          "expression" : {
+            "expression" : "* EXCEPT(`Alias_7`, `Alias_8`, `Alias_9`)",
+            "_row_id" : null
+          },
+          "alias" : null,
+          "description" : null,
+          "_row_id" : null
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "413_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "413_Output",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "179" : {
+      "id" : "179",
+      "component" : "SQLStatement",
+      "metadata" : {
+        "label" : "aka_Server_UYDB_179",
+        "x" : 50,
+        "y" : 10299,
+        "phase" : 0
+      },
+      "properties" : {
+        "fileTabs" : [ {
+          "path" : "out0",
+          "id" : "out0",
+          "language" : "sql",
+          "content" : "SELECT AAAAMM,divisa,rubro_cuenta_contable,producto_gestion,idf_pers_ods,rubro_itaca_balance, SUM(saldo_resultado_transferencia_espana),SUM(saldo_resultado_contable_espana),sum(saldo_final_local)\nFROM [CORE].[dbo].[CDG_LDN_inventario_mes] \nGROUP BY  AAAAMM,divisa,rubro_cuenta_contable,producto_gestion,idf_pers_ods,rubro_itaca_balance"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ ],
+        "outputs" : [ {
+          "id" : "179_Output",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container178"
+    }
+  },
+  "connections" : [ {
+    "id" : "conn_413_413_Output_AlteryxSelect_413_413_Output",
+    "source" : "413",
+    "sourcePort" : "413_Output",
+    "target" : "AlteryxSelect_413_413_Output",
+    "targetPort" : "input_port_4",
+    "isWireless" : false
+  }, {
+    "id" : "edge_1188",
+    "source" : "179",
+    "sourcePort" : "179_Output",
+    "target" : "413",
+    "targetPort" : "413_Input",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}
