@@ -49,6 +49,17 @@ AlteryxSelect_322 AS (
 
 )
 
-SELECT *
+SELECT 
+  CAST(cantidad_total_clientes AS Double) AS cantidad_total_clientes,
+  tipo_de_seguro,
+  file_name,
+  producto_gestion,
+  CAST(clientes_por_unicod AS Double) AS clientes_por_unicod,
+  porcentaje,
+  codigo_universitario,
+  divisa,
+  saldo_resultado_contable_espana,
+  importe_para_ajustar,
+  AAAAMM
 
 FROM AlteryxSelect_322
