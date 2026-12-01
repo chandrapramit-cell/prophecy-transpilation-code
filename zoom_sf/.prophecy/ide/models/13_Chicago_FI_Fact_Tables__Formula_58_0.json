@@ -1,0 +1,1275 @@
+{
+  "id" : "13_Chicago_FI_Fact_Tables__Formula_58_0",
+  "metainfo" : {
+    "label" : "13_Chicago_FI_Fact_Tables__Formula_58_0",
+    "autoLayout" : true,
+    "staleState" : "none",
+    "sourceSuggestions" : {
+      "sources" : [ ]
+    },
+    "graphConfig" : {
+      "entityConfig" : {
+        "materialized" : "ephemeral",
+        "database" : "\"QA_DATABASE\"",
+        "schema" : "\"PUBLIC\"",
+        "type" : "ModelConfig"
+      }
+    },
+    "version" : 3
+  },
+  "processes" : {
+    "51" : {
+      "id" : "51",
+      "component" : "Deduplicate",
+      "metadata" : {
+        "label" : "Unique_51",
+        "x" : 3260,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "dedupColumns" : [ {
+          "expression" : {
+            "expression" : "\"INSPECTION ID\""
+          },
+          "alias" : "\"INSPECTION ID\"",
+          "_row_id" : "GmM_385_ZJWchna9c7NvJ"
+        }, {
+          "expression" : {
+            "expression" : "VIOLATIONSK"
+          },
+          "alias" : "VIOLATIONSK",
+          "_row_id" : "xz0GQCdX5myzFuJhPSYb6"
+        } ],
+        "dedupType" : "first",
+        "columnsSelector" : [ ],
+        "orders" : [ ],
+        "useOrderBy" : false
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "51_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "51_Unique",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "40" : {
+      "id" : "40",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "AlteryxSelect_40",
+        "x" : 260,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ "40_Input##INSPECTION ID", "40_Input##VIOLATIONS", "40_Input##DI_CREATEDATE", "40_Input##DI_WORKFLOWFILENAME" ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "\"INSPECTION ID\""
+          },
+          "alias" : "\"INSPECTION ID\"",
+          "_row_id" : "vqmoQRs9pnxB1qCkCc2ac"
+        }, {
+          "expression" : {
+            "expression" : "VIOLATIONS"
+          },
+          "alias" : "VIOLATIONS",
+          "_row_id" : "hzzzcfwe5Qk7c9pyVNGNy"
+        }, {
+          "expression" : {
+            "expression" : "DI_CREATEDATE"
+          },
+          "alias" : "DI_CREATEDATE",
+          "_row_id" : "Z76gyYZn64VtZEn1NK1uv"
+        }, {
+          "expression" : {
+            "expression" : "DI_WORKFLOWFILENAME"
+          },
+          "alias" : "DI_WORKFLOWFILENAME",
+          "_row_id" : "7ViRCgGII0dDFUJxp0WCt"
+        }, {
+          "expression" : {
+            "expression" : "CAST(NULL AS STRING)"
+          },
+          "alias" : "DI_WORKFLOWDIRECTORY",
+          "_row_id" : "LftO-u36LDNUpvm6pebKl"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "40_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "40_Output",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "Formula_29_0_AgcEBqCYVP8emEEuNSBmC" : {
+      "id" : "Formula_29_0_AgcEBqCYVP8emEEuNSBmC",
+      "component" : "SQLStatement",
+      "metadata" : {
+        "label" : "Formula_29_0"
+      },
+      "properties" : {
+        "fileTabs" : [ {
+          "path" : "output_port_9",
+          "id" : "output_port_9",
+          "language" : "sql",
+          "content" : "\nSELECT *\n\nFROM {{ ref('13_Chicago_FI_Fact_Tables__Formula_29_0') }}\n\n"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "input_port_9",
+          "slug" : "input_port_9"
+        } ],
+        "outputs" : [ {
+          "id" : "output_port_9",
+          "slug" : "output_port_9"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "50" : {
+      "id" : "50",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "AlteryxSelect_50",
+        "x" : 2660,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "CAST(VOILATIONSCODE1 AS INTEGER)"
+          },
+          "alias" : "VIOLATIONCODE",
+          "_row_id" : "Wz1cqll6uiOyH7GedHkmx"
+        }, {
+          "expression" : {
+            "expression" : "VOILATIONSCODE2"
+          },
+          "alias" : "VIOLATIONDESCRIPTION",
+          "_row_id" : "bWvZWoC6LTFU_i2YMRuk1"
+        }, {
+          "expression" : {
+            "expression" : "* EXCLUDE(\"VOILATIONSCODE1\", \"VOILATIONSCODE2\")"
+          },
+          "_row_id" : "406620234"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "50_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "50_Output",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "37" : {
+      "id" : "37",
+      "component" : "TextToColumns",
+      "metadata" : {
+        "label" : "TextToColumns_37",
+        "x" : 2060,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "split_strategy" : "splitColumns",
+        "splitColumnPrefix" : "VOILATIONS1",
+        "relation_name" : [ "AlteryxSelect_49" ],
+        "columnNames" : "VOILATIONS1",
+        "noOfColumns" : 2,
+        "_oldMacroProperties" : {
+          "macroName" : "TextToColumns",
+          "projectName" : "prophecy_basics",
+          "parameters" : [ {
+            "name" : "relation_name",
+            "value" : "[\"AlteryxSelect_49\"]"
+          }, {
+            "name" : "columnNames",
+            "value" : "VOILATIONS1"
+          }, {
+            "name" : "delimiter",
+            "value" : "."
+          }, {
+            "name" : "split_strategy",
+            "value" : "splitColumns"
+          }, {
+            "name" : "noOfColumns",
+            "value" : "2"
+          }, {
+            "name" : "leaveExtraCharLastCol",
+            "value" : "leaveExtraCharLastCol"
+          }, {
+            "name" : "splitColumnPrefix",
+            "value" : "VOILATIONS1"
+          }, {
+            "name" : "splitColumnSuffix",
+            "value" : "VOILATIONS1"
+          }, {
+            "name" : "splitRowsColumnName",
+            "value" : "GENERATEDCOLUMNNAME"
+          } ]
+        },
+        "splitColumnSuffix" : "VOILATIONS1",
+        "splitRowsColumnName" : "GENERATEDCOLUMNNAME",
+        "leaveExtraCharLastCol" : "leaveExtraCharLastCol",
+        "delimiter" : "."
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "37_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "37_Output",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "46" : {
+      "id" : "46",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "AlteryxSelect_46",
+        "x" : 3060,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "\"INSPECTION ID\""
+          },
+          "alias" : "\"INSPECTION ID\"",
+          "_row_id" : "RVjQlMOmrOfRy21XFhDpo"
+        }, {
+          "expression" : {
+            "expression" : "DI_CREATEDATE"
+          },
+          "alias" : "DI_CREATEDATE",
+          "_row_id" : "GpJRk35vJChgFmkANkSRR"
+        }, {
+          "expression" : {
+            "expression" : "DI_WORKFLOWDIRECTORY"
+          },
+          "alias" : "DI_WORKFLOWDIRECTORY",
+          "_row_id" : "qTFgTimumY0ug__G8n0Sh"
+        }, {
+          "expression" : {
+            "expression" : "VIOLATIONCOMMENT"
+          },
+          "alias" : "VIOLATIONCOMMENT",
+          "_row_id" : "Dp4kzMFFb_NBZOpDiNGYz"
+        }, {
+          "expression" : {
+            "expression" : "VIOLATIONSK"
+          },
+          "alias" : "VIOLATIONSK",
+          "_row_id" : "B-qNe8fpEKQ5rsVDC6GTK"
+        }, {
+          "expression" : {
+            "expression" : "VIOLATIONCODE"
+          },
+          "alias" : "VIOLATIONCODE",
+          "_row_id" : "oICjwNGM7ZpVYsczCP4zY"
+        }, {
+          "expression" : {
+            "expression" : "VIOLATIONDESCRIPTION"
+          },
+          "alias" : "VIOLATIONDESCRIPTION",
+          "_row_id" : "0PnSxnUn57gOGQ4_bJL_0"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "46_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "46_Output",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "43" : {
+      "id" : "43",
+      "component" : "DataCleansing",
+      "metadata" : {
+        "label" : "Cleanse_43",
+        "x" : 2460,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "trimWhiteSpace" : true,
+        "replaceNullForNumericFields" : false,
+        "cleanLetters" : false,
+        "replaceNullTextWith" : "",
+        "removeRowNullAllCols" : false,
+        "replaceNullTextFields" : false,
+        "relation_name" : [ "TextToColumns_37_dropGem_0" ],
+        "columnNames" : [ "VOILATIONSCODE1", "VOILATIONSCODE2" ],
+        "schema" : "[{\"name\": \"DI_WORKFLOWFILENAME\", \"dataType\": \"String\"}, {\"name\": \"INSPECTION ID\", \"dataType\": \"Integer\"}, {\"name\": \"DI_WORKFLOWDIRECTORY\", \"dataType\": \"String\"}, {\"name\": \"VIOLATIONS\", \"dataType\": \"String\"}, {\"name\": \"VOILATIONSCODE1\", \"dataType\": \"String\"}, {\"name\": \"VIOLATIONCOMMENT\", \"dataType\": \"String\"}, {\"name\": \"DI_CREATEDATE\", \"dataType\": \"Date\"}, {\"name\": \"VOILATIONS1_1_VOILATIONS1\", \"dataType\": \"String\"}, {\"name\": \"VOILATIONS1_2_VOILATIONS1\", \"dataType\": \"String\"}, {\"name\": \"VOILATIONS1\", \"dataType\": \"String\"}, {\"name\": \"VOILATIONSCODE2\", \"dataType\": \"String\"}]",
+        "allWhiteSpace" : false,
+        "removeTabsLineBreaksAndDuplicateWhitespace" : false,
+        "modifyCase" : "keepOriginal",
+        "cleanPunctuations" : false,
+        "cleanNumbers" : false,
+        "replaceNullNumericWith" : 0
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "43_Input2",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "43_Output26",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "Iy5rinL68eLPkPnO-sZAH" : {
+      "id" : "Iy5rinL68eLPkPnO-sZAH",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "TextToColumns_41_dropGem_0",
+        "x" : 660,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ "vj9xN0-Zv1bEpJTyFzo36##GENERATEDCOLUMNNAME" ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "GENERATEDCOLUMNNAME"
+          },
+          "alias" : "VIOLATIONS",
+          "_row_id" : "LRXLR59r1_cR-TBdbMVPD"
+        }, {
+          "expression" : {
+            "expression" : "* EXCLUDE(\"GENERATEDCOLUMNNAME\", \"VIOLATIONS\")"
+          },
+          "_row_id" : "1301815938"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "vj9xN0-Zv1bEpJTyFzo36",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "ovBDgmRkmbfVks46oA658",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "GG869TLsRHS0pshzoCHNY" : {
+      "id" : "GG869TLsRHS0pshzoCHNY",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "RegEx_39_rename_0",
+        "x" : 1060,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ "XgCdU87piIwpuDUPRFebK##VIOLATIONS_REPLACED" ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "VIOLATIONS_REPLACED"
+          },
+          "alias" : "VIOLATIONS",
+          "_row_id" : "wD8zW2UrmfIhkgpI6e5os"
+        }, {
+          "expression" : {
+            "expression" : "* EXCLUDE(\"VIOLATIONS_REPLACED\", \"VIOLATIONS\")"
+          },
+          "_row_id" : "1376317252"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "XgCdU87piIwpuDUPRFebK",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "JD11yHOSSX5or61-kad7P",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "49" : {
+      "id" : "49",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "AlteryxSelect_49",
+        "x" : 1860,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "\"INSPECTION ID\""
+          },
+          "alias" : "\"INSPECTION ID\"",
+          "_row_id" : "g2cNZLL8FPorUm22zFS1O"
+        }, {
+          "expression" : {
+            "expression" : "VIOLATIONS"
+          },
+          "alias" : "VIOLATIONS",
+          "_row_id" : "xxjCkxOBfNnCuLWbIHhXx"
+        }, {
+          "expression" : {
+            "expression" : "DI_CREATEDATE"
+          },
+          "alias" : "DI_CREATEDATE",
+          "_row_id" : "IGXUHt_7dX7zsooTWrPwR"
+        }, {
+          "expression" : {
+            "expression" : "DI_WORKFLOWDIRECTORY"
+          },
+          "alias" : "DI_WORKFLOWDIRECTORY",
+          "_row_id" : "9M_moIzKRc1ZaY-pQhdMK"
+        }, {
+          "expression" : {
+            "expression" : "DI_WORKFLOWFILENAME"
+          },
+          "alias" : "DI_WORKFLOWFILENAME",
+          "_row_id" : "eHu9UqTbskWaYXRUeMinn"
+        }, {
+          "expression" : {
+            "expression" : "VOILATIONS1"
+          },
+          "alias" : "VOILATIONS1",
+          "_row_id" : "ZHde_1AB_4DIa4X2MiZaQ"
+        }, {
+          "expression" : {
+            "expression" : "VOILATIONS2"
+          },
+          "alias" : "VIOLATIONCOMMENT",
+          "_row_id" : "4KGjwNo9WU74kOEJYjBZr"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "49_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "49_Output",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "39" : {
+      "id" : "39",
+      "component" : "Regex",
+      "metadata" : {
+        "label" : "RegEx_39",
+        "x" : 860,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "outputMethod" : "replace",
+        "tokenizeOutputMethod" : "splitColumns",
+        "copyUnmatchedText" : true,
+        "caseInsensitive" : true,
+        "matchColumnName" : "",
+        "parseColumns" : [ ],
+        "relation_name" : [ "TextToColumns_41_dropGem_0" ],
+        "errorIfNotMatched" : false,
+        "noOfColumns" : 1,
+        "_oldMacroProperties" : {
+          "macroName" : "Regex",
+          "projectName" : "prophecy_basics",
+          "parameters" : [ {
+            "name" : "relation_name",
+            "value" : "[\"TextToColumns_41_dropGem_0\"]"
+          }, {
+            "name" : "parseColumns",
+            "value" : "[]"
+          }, {
+            "name" : "schema",
+            "value" : "[{\"name\": \"VIOLATIONS\", \"dataType\": \"String\"}, {\"name\": \"INSPECTION ID\", \"dataType\": \"String\"}, {\"name\": \"DI_CREATEDATE\", \"dataType\": \"Timestamp\"}, {\"name\": \"DI_WORKFLOWFILENAME\", \"dataType\": \"String\"}, {\"name\": \"DI_WORKFLOWDIRECTORY\", \"dataType\": \"String\"}]"
+          }, {
+            "name" : "selectedColumnName",
+            "value" : "VIOLATIONS"
+          }, {
+            "name" : "outputMethod",
+            "value" : "replace"
+          }, {
+            "name" : "regexExpression",
+            "value" : "- Comments:"
+          }, {
+            "name" : "caseInsensitive",
+            "value" : "true"
+          }, {
+            "name" : "replacementText",
+            "value" : "@ COMMENT(S):"
+          }, {
+            "name" : "copyUnmatchedText",
+            "value" : "true"
+          }, {
+            "name" : "tokenizeOutputMethod",
+            "value" : "splitColumns"
+          }, {
+            "name" : "allowBlankTokens",
+            "value" : "false"
+          }, {
+            "name" : "noOfColumns",
+            "value" : "1"
+          }, {
+            "name" : "extraColumnsHandling",
+            "value" : "dropExtraWithoutWarning"
+          }, {
+            "name" : "outputRootName",
+            "value" : ""
+          }, {
+            "name" : "matchColumnName",
+            "value" : ""
+          }, {
+            "name" : "errorIfNotMatched",
+            "value" : "false"
+          }, {
+            "name" : "replaceOutputSuffix",
+            "value" : "_replaced2"
+          } ]
+        },
+        "splitRowsColumnName" : "generated_column",
+        "replaceOutputSuffix" : "_replaced2",
+        "schema" : "[{\"name\": \"VIOLATIONS\", \"dataType\": \"String\"}, {\"name\": \"INSPECTION ID\", \"dataType\": \"String\"}, {\"name\": \"DI_CREATEDATE\", \"dataType\": \"Timestamp\"}, {\"name\": \"DI_WORKFLOWFILENAME\", \"dataType\": \"String\"}, {\"name\": \"DI_WORKFLOWDIRECTORY\", \"dataType\": \"String\"}]",
+        "allowBlankTokens" : false,
+        "outputRootName" : "",
+        "extraColumnsHandling" : "dropExtraWithoutWarning",
+        "replacementText" : "@ COMMENT(S):",
+        "selectedColumnName" : "VIOLATIONS",
+        "regexExpression" : "- Comments:"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "39_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "39_Output",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "V6SS2qdq94Gyn1jq-nqQV" : {
+      "id" : "V6SS2qdq94Gyn1jq-nqQV",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "TextToColumns_42_dropGem_0",
+        "x" : 1460,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "VIOLATIONS_1_VIOLATIONS"
+          },
+          "alias" : "VOILATIONS1",
+          "_row_id" : "DbM0n-qB0XIMkhlrJS3xB"
+        }, {
+          "expression" : {
+            "expression" : "VIOLATIONS_2_VIOLATIONS"
+          },
+          "alias" : "VOILATIONS2",
+          "_row_id" : "umqthcdwA82xgKgyPIZL1"
+        }, {
+          "expression" : {
+            "expression" : "*"
+          },
+          "_row_id" : "39050224"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "Crs7f8wfOocmqZDcs8sx5",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "KBPt328OoRCMfOqqhJtKx",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "47" : {
+      "id" : "47",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "AlteryxSelect_47",
+        "x" : 2660,
+        "y" : 320,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ "47_Input##VIOLATIONSK", "47_Input##VIOLATIONCODE", "47_Input##VIOLATIONDESCRIPTION" ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "VIOLATIONSK"
+          },
+          "alias" : "VIOLATIONSK",
+          "_row_id" : "c8UDt8Z5b1kyRXxzaZ9HL"
+        }, {
+          "expression" : {
+            "expression" : "VIOLATIONCODE"
+          },
+          "alias" : "VIOLATIONCODE",
+          "_row_id" : "gV7RCoPgBaMbeK7RTWHWJ"
+        }, {
+          "expression" : {
+            "expression" : "VIOLATIONDESCRIPTION"
+          },
+          "alias" : "VIOLATIONDESCRIPTION",
+          "_row_id" : "MNvwEYY3sPt9x-L8TzjyT"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "47_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "47_Output",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "DSN_Chicago_SSM_44_44_Output" : {
+      "id" : "DSN_Chicago_SSM_44_44_Output",
+      "component" : "SQLStatement",
+      "metadata" : {
+        "label" : "DSN_Chicago_SSM_44"
+      },
+      "properties" : {
+        "fileTabs" : [ {
+          "path" : "output_port_1",
+          "id" : "output_port_1",
+          "language" : "sql",
+          "content" : "\nSELECT *\n\nFROM {{ prophecy_tmp_source('13_Chicago_FI_Fact_Tables', 'DSN_Chicago_SSM_44') }}\n\n"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "input_port_1",
+          "slug" : "input_port_1"
+        } ],
+        "outputs" : [ {
+          "id" : "output_port_1",
+          "slug" : "output_port_1"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "42" : {
+      "id" : "42",
+      "component" : "TextToColumns",
+      "metadata" : {
+        "label" : "TextToColumns_42",
+        "x" : 1260,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "split_strategy" : "splitColumns",
+        "splitColumnPrefix" : "VIOLATIONS",
+        "relation_name" : [ "RegEx_39_rename_0" ],
+        "columnNames" : "VIOLATIONS",
+        "noOfColumns" : 2,
+        "_oldMacroProperties" : {
+          "macroName" : "TextToColumns",
+          "projectName" : "prophecy_basics",
+          "parameters" : [ {
+            "name" : "relation_name",
+            "value" : "[\"RegEx_39_rename_0\"]"
+          }, {
+            "name" : "columnNames",
+            "value" : "VIOLATIONS"
+          }, {
+            "name" : "delimiter",
+            "value" : "@"
+          }, {
+            "name" : "split_strategy",
+            "value" : "splitColumns"
+          }, {
+            "name" : "noOfColumns",
+            "value" : "2"
+          }, {
+            "name" : "leaveExtraCharLastCol",
+            "value" : "leaveExtraCharLastCol"
+          }, {
+            "name" : "splitColumnPrefix",
+            "value" : "VIOLATIONS"
+          }, {
+            "name" : "splitColumnSuffix",
+            "value" : "VIOLATIONS"
+          }, {
+            "name" : "splitRowsColumnName",
+            "value" : "GENERATEDCOLUMNNAME"
+          } ]
+        },
+        "splitColumnSuffix" : "VIOLATIONS",
+        "splitRowsColumnName" : "GENERATEDCOLUMNNAME",
+        "leaveExtraCharLastCol" : "leaveExtraCharLastCol",
+        "delimiter" : "@"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "42_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "42_Output",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "38" : {
+      "id" : "38",
+      "component" : "Filter",
+      "metadata" : {
+        "label" : "Filter_38",
+        "x" : 60,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ "38_Input##VIOLATIONS" ],
+        "condition" : {
+          "expression" : "(NOT (VIOLATIONS IS NULL))"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "38_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "38_True",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "Formula_58_0_LNAtsEaLXd63ihckZCkCn" : {
+      "id" : "Formula_58_0_LNAtsEaLXd63ihckZCkCn",
+      "component" : "TargetModel",
+      "metadata" : {
+        "label" : "Formula_58_0"
+      },
+      "properties" : {
+        "customQueryDisabled" : true,
+        "customQuery" : false,
+        "incrementalEditorDisabled" : true,
+        "query" : "\nSELECT *\n\nFROM Formula_58_0\n\n",
+        "isModel" : true,
+        "incrementalKey" : false,
+        "incremental" : {
+          "expression" : "true"
+        }
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "input_port_10",
+          "slug" : "input_port_10"
+        } ],
+        "outputs" : [ {
+          "id" : "output_port_10",
+          "slug" : "output_port_10"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      }
+    },
+    "SWes3bFDCf4Q1aZp8fS3d" : {
+      "id" : "SWes3bFDCf4Q1aZp8fS3d",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "Formula_58_0",
+        "x" : 3460,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "(TO_TIMESTAMP(CURRENT_TIMESTAMP))"
+          },
+          "alias" : "DI_CREATEDATE",
+          "_row_id" : "yNhnXOblz-JNgyMEj9onq"
+        }, {
+          "expression" : {
+            "expression" : "CAST({{ var('WORKFLOW_NAME') }} AS STRING)"
+          },
+          "alias" : "DI_WORKFLOWFILENAME",
+          "_row_id" : "inibhB0NJjNVwIMSI-61p"
+        }, {
+          "expression" : {
+            "expression" : "* EXCLUDE(\"DI_CREATEDATE\")"
+          },
+          "_row_id" : "2055641887"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "3OzZrcBslD2BAsQ3-NmCM",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "LNAtsEaLXd63ihckZCkCn",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "41" : {
+      "id" : "41",
+      "component" : "TextToColumns",
+      "metadata" : {
+        "label" : "TextToColumns_41",
+        "x" : 460,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "split_strategy" : "splitRows",
+        "splitColumnPrefix" : "VIOLATIONS",
+        "relation_name" : [ "AlteryxSelect_40" ],
+        "columnNames" : "VIOLATIONS",
+        "noOfColumns" : 1,
+        "_oldMacroProperties" : {
+          "macroName" : "TextToColumns",
+          "projectName" : "prophecy_basics",
+          "parameters" : [ {
+            "name" : "relation_name",
+            "value" : "[\"AlteryxSelect_40\"]"
+          }, {
+            "name" : "columnNames",
+            "value" : "VIOLATIONS"
+          }, {
+            "name" : "delimiter",
+            "value" : "|"
+          }, {
+            "name" : "split_strategy",
+            "value" : "splitRows"
+          }, {
+            "name" : "noOfColumns",
+            "value" : "1"
+          }, {
+            "name" : "leaveExtraCharLastCol",
+            "value" : "leaveExtraCharLastCol"
+          }, {
+            "name" : "splitColumnPrefix",
+            "value" : "VIOLATIONS"
+          }, {
+            "name" : "splitColumnSuffix",
+            "value" : "VIOLATIONS"
+          }, {
+            "name" : "splitRowsColumnName",
+            "value" : "GENERATEDCOLUMNNAME"
+          } ]
+        },
+        "splitColumnSuffix" : "VIOLATIONS",
+        "splitRowsColumnName" : "GENERATEDCOLUMNNAME",
+        "leaveExtraCharLastCol" : "leaveExtraCharLastCol",
+        "delimiter" : "|"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "41_Input",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "41_Output",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "c60Ny--MO2yvlM-PJwj_2" : {
+      "id" : "c60Ny--MO2yvlM-PJwj_2",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "Formula_48_0",
+        "x" : 1660,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "(TO_TIMESTAMP(CURRENT_TIMESTAMP))"
+          },
+          "alias" : "DI_CREATEDATE",
+          "_row_id" : "eGib0u5yNCRBAmTl81jUz"
+        }, {
+          "expression" : {
+            "expression" : "* EXCLUDE(\"DI_CREATEDATE\")"
+          },
+          "_row_id" : "209487"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "O_rJCX7i3mIP0BEtBwtDz",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "kqXQ74RHB0CBuOZEZF2OX",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "XrvZe59-GAmbyWF8t8BkT" : {
+      "id" : "XrvZe59-GAmbyWF8t8BkT",
+      "component" : "Reformat",
+      "metadata" : {
+        "label" : "TextToColumns_37_dropGem_0",
+        "x" : 2260,
+        "y" : 120,
+        "phase" : 0
+      },
+      "properties" : {
+        "columnsSelector" : [ ],
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "VOILATIONS1_1_VOILATIONS1"
+          },
+          "alias" : "VOILATIONSCODE1",
+          "_row_id" : "zigzv3uko1eLteG6Q7NSK"
+        }, {
+          "expression" : {
+            "expression" : "VOILATIONS1_2_VOILATIONS1"
+          },
+          "alias" : "VOILATIONSCODE2",
+          "_row_id" : "guuX040cxeXYqOeK5_h8m"
+        }, {
+          "expression" : {
+            "expression" : "*"
+          },
+          "_row_id" : "1728822195"
+        } ]
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "dfGgq-ITkDvQJoX8A4uAp",
+          "slug" : "in0"
+        } ],
+        "outputs" : [ {
+          "id" : "l8Sjn2DspyLY9KKU5YlqA",
+          "slug" : "out"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    },
+    "45_inner" : {
+      "id" : "45_inner",
+      "component" : "Join",
+      "metadata" : {
+        "label" : "Join_45_inner",
+        "x" : 2860,
+        "y" : 220,
+        "phase" : 0
+      },
+      "properties" : {
+        "conditions" : [ {
+          "alias" : "in1",
+          "expression" : {
+            "expression" : "((in0.VIOLATIONCODE = in1.VIOLATIONCODE) AND (in0.VIOLATIONDESCRIPTION = in1.VIOLATIONDESCRIPTION))"
+          },
+          "joinType" : "inner"
+        } ],
+        "allowSelection" : false,
+        "expressions" : [ {
+          "expression" : {
+            "expression" : "in1.VIOLATIONSK"
+          },
+          "alias" : "VIOLATIONSK",
+          "_row_id" : "GnEYWE4snAnBQCLjOg4uc"
+        }, {
+          "expression" : {
+            "expression" : "in1.VIOLATIONDESCRIPTION"
+          },
+          "alias" : "VIOLATIONDESCRIPTION",
+          "_row_id" : "-EWuTFFaR8_nmW7LMdHRn"
+        }, {
+          "expression" : {
+            "expression" : "in0.DI_CREATEDATE"
+          },
+          "alias" : "DI_CREATEDATE",
+          "_row_id" : "OWTtzcmTjbtj_Oe7lG_8w"
+        }, {
+          "expression" : {
+            "expression" : "in0.VIOLATIONCOMMENT"
+          },
+          "alias" : "VIOLATIONCOMMENT",
+          "_row_id" : "fNGDvuN1CX9myMgzN00nk"
+        }, {
+          "expression" : {
+            "expression" : "in1.VIOLATIONCODE"
+          },
+          "alias" : "VIOLATIONCODE",
+          "_row_id" : "7zPLqJxp49CG7NzZ-UkWq"
+        }, {
+          "expression" : {
+            "expression" : "in0.\"INSPECTION ID\""
+          },
+          "alias" : "\"INSPECTION ID\"",
+          "_row_id" : "jh0lPNUq_7ENHzynNZRrP"
+        }, {
+          "expression" : {
+            "expression" : "in0.DI_WORKFLOWDIRECTORY"
+          },
+          "alias" : "DI_WORKFLOWDIRECTORY",
+          "_row_id" : "ruu9nexjDT4inzOAzFEr8"
+        } ],
+        "activeTab" : "conditions",
+        "columnsSelector" : [ "DG1AgjXrdwsukC1gZSSBu##VIOLATIONCODE", "DG1AgjXrdwsukC1gZSSBu##VIOLATIONDESCRIPTION", "DG1AgjXrdwsukC1gZSSBu##VIOLATIONSK", "DG1AgjXrdwsukC1gZSSBu##VIOLATIONDESCRIPTION", "DG1AgjXrdwsukC1gZSSBu##VIOLATIONCODE" ],
+        "headAlias" : "in0"
+      },
+      "ports" : {
+        "inputs" : [ {
+          "id" : "-F8P8yY9uU4-xaJAh6NRv",
+          "slug" : "in0"
+        }, {
+          "id" : "DG1AgjXrdwsukC1gZSSBu",
+          "slug" : "in1"
+        } ],
+        "outputs" : [ {
+          "id" : "bGPJTsfgBLLdjz_xmJZxj",
+          "slug" : "out0"
+        } ],
+        "isCustomOutputSchema" : false,
+        "autoUpdateOnRun" : false
+      },
+      "parent" : "Container29"
+    }
+  },
+  "connections" : [ {
+    "id" : "conn_SWes3bFDCf4Q1aZp8fS3d_LNAtsEaLXd63ihckZCkCn_Formula_58_0_LNAtsEaLXd63ihckZCkCn",
+    "source" : "SWes3bFDCf4Q1aZp8fS3d",
+    "sourcePort" : "LNAtsEaLXd63ihckZCkCn",
+    "target" : "Formula_58_0_LNAtsEaLXd63ihckZCkCn",
+    "targetPort" : "input_port_10",
+    "isWireless" : false
+  }, {
+    "id" : "edge_45",
+    "source" : "51",
+    "sourcePort" : "51_Unique",
+    "target" : "SWes3bFDCf4Q1aZp8fS3d",
+    "targetPort" : "3OzZrcBslD2BAsQ3-NmCM",
+    "isWireless" : false
+  }, {
+    "id" : "edge_11",
+    "source" : "46",
+    "sourcePort" : "46_Output",
+    "target" : "51",
+    "targetPort" : "51_Input",
+    "isWireless" : false
+  }, {
+    "id" : "edge_27",
+    "source" : "45_inner",
+    "sourcePort" : "bGPJTsfgBLLdjz_xmJZxj",
+    "target" : "46",
+    "targetPort" : "46_Input",
+    "isWireless" : false
+  }, {
+    "id" : "edge_25",
+    "source" : "47",
+    "sourcePort" : "47_Output",
+    "target" : "45_inner",
+    "targetPort" : "DG1AgjXrdwsukC1gZSSBu",
+    "isWireless" : false
+  }, {
+    "id" : "edge_26",
+    "source" : "50",
+    "sourcePort" : "50_Output",
+    "target" : "45_inner",
+    "targetPort" : "-F8P8yY9uU4-xaJAh6NRv",
+    "isWireless" : false
+  }, {
+    "id" : "edge_10",
+    "source" : "DSN_Chicago_SSM_44_44_Output",
+    "sourcePort" : "output_port_1",
+    "target" : "47",
+    "targetPort" : "47_Input",
+    "isWireless" : false
+  }, {
+    "id" : "edge_9",
+    "source" : "43",
+    "sourcePort" : "43_Output26",
+    "target" : "50",
+    "targetPort" : "50_Input",
+    "isWireless" : false
+  }, {
+    "id" : "edge_42",
+    "source" : "XrvZe59-GAmbyWF8t8BkT",
+    "sourcePort" : "l8Sjn2DspyLY9KKU5YlqA",
+    "target" : "43",
+    "targetPort" : "43_Input2",
+    "isWireless" : false
+  }, {
+    "id" : "edge_43",
+    "source" : "37",
+    "sourcePort" : "37_Output",
+    "target" : "XrvZe59-GAmbyWF8t8BkT",
+    "targetPort" : "dfGgq-ITkDvQJoX8A4uAp",
+    "isWireless" : false
+  }, {
+    "id" : "edge_12",
+    "source" : "49",
+    "sourcePort" : "49_Output",
+    "target" : "37",
+    "targetPort" : "37_Input",
+    "isWireless" : false
+  }, {
+    "id" : "edge_40",
+    "source" : "c60Ny--MO2yvlM-PJwj_2",
+    "sourcePort" : "kqXQ74RHB0CBuOZEZF2OX",
+    "target" : "49",
+    "targetPort" : "49_Input",
+    "isWireless" : false
+  }, {
+    "id" : "edge_41",
+    "source" : "V6SS2qdq94Gyn1jq-nqQV",
+    "sourcePort" : "KBPt328OoRCMfOqqhJtKx",
+    "target" : "c60Ny--MO2yvlM-PJwj_2",
+    "targetPort" : "O_rJCX7i3mIP0BEtBwtDz",
+    "isWireless" : false
+  }, {
+    "id" : "edge_39",
+    "source" : "42",
+    "sourcePort" : "42_Output",
+    "target" : "V6SS2qdq94Gyn1jq-nqQV",
+    "targetPort" : "Crs7f8wfOocmqZDcs8sx5",
+    "isWireless" : false
+  }, {
+    "id" : "edge_37",
+    "source" : "GG869TLsRHS0pshzoCHNY",
+    "sourcePort" : "JD11yHOSSX5or61-kad7P",
+    "target" : "42",
+    "targetPort" : "42_Input",
+    "isWireless" : false
+  }, {
+    "id" : "edge_38",
+    "source" : "39",
+    "sourcePort" : "39_Output",
+    "target" : "GG869TLsRHS0pshzoCHNY",
+    "targetPort" : "XgCdU87piIwpuDUPRFebK",
+    "isWireless" : false
+  }, {
+    "id" : "edge_35",
+    "source" : "Iy5rinL68eLPkPnO-sZAH",
+    "sourcePort" : "ovBDgmRkmbfVks46oA658",
+    "target" : "39",
+    "targetPort" : "39_Input",
+    "isWireless" : false
+  }, {
+    "id" : "edge_36",
+    "source" : "41",
+    "sourcePort" : "41_Output",
+    "target" : "Iy5rinL68eLPkPnO-sZAH",
+    "targetPort" : "vj9xN0-Zv1bEpJTyFzo36",
+    "isWireless" : false
+  }, {
+    "id" : "edge_8",
+    "source" : "40",
+    "sourcePort" : "40_Output",
+    "target" : "41",
+    "targetPort" : "41_Input",
+    "isWireless" : false
+  }, {
+    "id" : "edge_7",
+    "source" : "38",
+    "sourcePort" : "38_True",
+    "target" : "40",
+    "targetPort" : "40_Input",
+    "isWireless" : false
+  }, {
+    "id" : "edge_33",
+    "source" : "Formula_29_0_AgcEBqCYVP8emEEuNSBmC",
+    "sourcePort" : "output_port_9",
+    "target" : "38",
+    "targetPort" : "38_Input",
+    "isWireless" : false
+  } ],
+  "component" : "Model"
+}
